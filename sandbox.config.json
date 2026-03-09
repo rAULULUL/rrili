@@ -1,0 +1,17 @@
+{
+  "name": "Callendar Android",
+  "description": "Calendar app for tracking earnings calls",
+  "icon": "https://github.com/rAULULUL/rrili/raw/main/icon.png",
+  "template": "node",
+  "container": {
+    "port": 3000,
+    "startScript": "build",
+    "node": "18"
+  },
+  "scripts": {
+    "build": "./gradlew assembleDebug",
+    "clean": "./gradlew clean"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

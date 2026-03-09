@@ -1,14 +1,36 @@
-# 使用 Android 构建环境的 Docker 镜像构建 APK
+FROM openjdk:17-jdk-slim
 
-FROM mingc/android-build-box:latest
+# Install required packages
+RUN apt-get update && apt-get install -y \
+    wget \
+    unzip \
+    git \
+    && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /app
+# Set up Android SDK
+ENV ANDROID_SDK_ROOT=/opt/android-sdk
+ENV PATH=${PATH}:${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin:${ANDROID_SDK_ROOT}/platform-tools
 
-# 复制项目文件
+# Download and install Android SDK
+RUN mkdir -p ${ANDROID_SDK_ROOT}/cmdline-tools && \
+    cd ${ANDROID_SDK_ROOT}/cmdline-tools && \
+    wget -q https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip && \
+    unzip -q commandlinetools-linux-9477386_latest.zip && \
+    mkdir -p latest && \
+    mv cmdline-tools/* latest/ || true
+
+# Accept licenses and install required packages
+RUN yes | sdkmanager --licenses && \
+    sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+WORKDIR /workspace
+
+# Copy project files
 COPY . .
 
-# 构建 Debug APK
-RUN ./gradlew assembleDebug
+# Build APK
+RUN chmod +x gradlew && ./gradlew assembleDebug
 
-# 输出 APK
-RUN cp app/build/outputs/apk/debug/app-debug.apk /app/Callendar-debug.apk
+# Output APK location
+RUN echo "APK built successfully!" && \
+    ls -lh app/build/outputs/apk/debug/
