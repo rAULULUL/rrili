@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callendar Android - 下载</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .logo {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        
+        .version {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            text-align: left;
+        }
+        
+        .info h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .info ul {
+            color: #666;
+            font-size: 14px;
+            padding-left: 20px;
+        }
+        
+        .info li {
+            margin: 5px 0;
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .status-building {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-ready {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .qr-code {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .qr-code p {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .qr-placeholder {
+            width: 150px;
+            height: 150px;
+            background: white;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #ddd;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">📅</div>
+        <h1>Callendar</h1>
+        <p class="version">版本 1.0.0 | Android</p>
+        
+        <div class="status status-building">
+            ⏳ 正在构建 APK，请稍候...
+        </div>
+        
+        <a href="https://github.com/rAULULUL/rrili/releases/download/v1.0.0/CallendarAndroid-complete-v1.0.0.tar.gz" class="btn btn-secondary">
+            📥 下载源码
+        </a>
+        
+        <a href="https://github.com/rAULULUL/rrili" class="btn btn-secondary">
+            📂 查看 GitHub 仓库
+        </a>
+        
+        <div class="info">
+            <h3>功能特点</h3>
+            <ul>
+                <li>📊 财报日历管理</li>
+                <li>🌍 多时区支持</li>
+                <li>👥 协作功能</li>
+                <li>🔗 会议链接管理</li>
+                <li>💾 本地缓存 + 云端同步</li>
+            </ul>
+        </div>
+        
+        <div class="qr-code">
+            <p>手机扫码访问</p>
+            <div class="qr-placeholder">
+                https://github.com/rAULULUL/rrili
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 检查是否有 APK 文件
+        fetch('https://api.github.com/repos/rAULULUL/rrili/releases/latest')
+            .then(response => response.json())
+            .then(data => {
+                const apkAsset = data.assets.find(asset => asset.name.endsWith('.apk'));
+                const statusDiv = document.querySelector('.status');
+                
+                if (apkAsset) {
+                    statusDiv.className = 'status status-ready';
+                    statusDiv.innerHTML = '✅ APK 已就绪！';
+                    
+                    // 添加下载按钮
+                    const downloadBtn = document.createElement('a');
+                    downloadBtn.href = apkAsset.browser_download_url;
+                    downloadBtn.className = 'btn btn-primary';
+                    downloadBtn.innerHTML = '📱 下载 APK';
+                    downloadBtn.style.marginBottom = '10px';
+                    
+                    const container = document.querySelector('.container');
+                    container.insertBefore(downloadBtn, statusDiv.nextSibling);
+                } else {
+                    statusDiv.innerHTML = '⏳ 请在 GitHub Actions 中查看构建状态<br><a href="https://github.com/rAULULUL/rrili/actions" style="color: #856404;">点击查看</a>';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    </script>
+</body>
+</html>

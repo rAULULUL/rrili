@@ -1,0 +1,72 @@
+# 帮忙构建 Callendar Android APK
+
+## 这是什么？
+这是一个财报日历应用的 Android 版本，需要从源码构建 APK 安装包。
+
+## 需要做什么？
+下载项目 → 用 Android Studio 打开 → 点击构建 → 得到 APK 文件
+
+---
+
+## 详细步骤
+
+### 第一步：下载项目文件
+打开浏览器，访问：
+```
+https://github.com/rAULULUL/rrili/releases/download/v1.0.0/CallendarAndroid-complete-v1.0.0.tar.gz
+```
+文件会自动下载（约 19KB）
+
+### 第二步：解压文件
+- Windows：右键 → 解压到当前文件夹
+- Mac：双击自动解压
+- 得到 `CallendarAndroid-final` 文件夹
+
+### 第三步：下载 Android Studio
+1. 访问 https://developer.android.com/studio
+2. 点击 "Download Android Studio"
+3. 安装（一路下一步即可，约 1GB）
+
+### 第四步：打开项目
+1. 打开 Android Studio
+2. 点击 "Open an existing Android Studio project"
+3. 选择解压后的 `CallendarAndroid-final` 文件夹
+4. 等待 Gradle 同步完成（约 2-3 分钟，需要联网）
+
+### 第五步：构建 APK
+1. 菜单栏点击 `Build`
+2. 选择 `Build Bundle(s) / APK(s)`
+3. 选择 `Build APK(s)`
+4. 等待构建完成（约 2-3 分钟）
+
+### 第六步：找到 APK
+1. 构建完成后，右下角会显示 "Build Analyzer"
+2. 点击 `locate` 链接
+3. 或者在文件夹中找到：
+   ```
+   CallendarAndroid-final/app/build/outputs/apk/debug/app-debug.apk
+   ```
+
+### 第七步：发送 APK
+把 `app-debug.apk` 文件发给朋友即可！
+
+---
+
+## 常见问题
+
+**Q: 构建失败怎么办？**
+A: 确保网络连接正常，Android Studio 会自动下载依赖
+
+**Q: 需要多久？**
+A: 总共约 10-15 分钟（下载 Android Studio 约 5 分钟 + 构建约 5 分钟）
+
+**Q: 需要注册账号吗？**
+A: 不需要，Android Studio 免费使用
+
+**Q: 电脑配置要求？**
+A: 普通电脑即可，需要约 4GB 内存
+
+---
+
+## 感谢帮忙！
+构建完成后把 APK 文件发给朋友就完成啦！🎉

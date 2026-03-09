@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Callendar</string>
+    <string name="current_season">2Q24</string>
+    <string name="editor_mode">Editor</string>
+    <string name="viewer_mode">Viewer</string>
+    <string name="add_time">Add Time</string>
+    <string name="edit_time">Edit Time</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="link">Link</string>
+    <string name="time">Time</string>
+    <string name="date">Date</string>
+    <string name="timezone">Timezone</string>
+    <string name="no_link">No Link Available</string>
+    <string name="loading">Loading...</string>
+    <string name="error">Error</string>
+    <string name="retry">Retry</string>
+</resources>
