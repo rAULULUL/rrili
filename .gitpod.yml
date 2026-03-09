@@ -1,0 +1,50 @@
+# Gitpod configuration for Android development
+image: gitpod/workspace-full
+
+tasks:
+  - name: Setup Android SDK
+    init: |
+      echo "Setting up Android SDK..."
+      mkdir -p /workspace/android-sdk
+      cd /workspace/android-sdk
+      
+      # Download command line tools
+      wget -q https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip
+      unzip -q commandlinetools-linux-9477386_latest.zip
+      mkdir -p cmdline-tools/latest
+      mv cmdline-tools/* cmdline-tools/latest/ 2>/dev/null || true
+      
+      # Set environment variables
+      export ANDROID_SDK_ROOT=/workspace/android-sdk
+      export PATH=$PATH:$ANDROID_SDK_ROOT/cmdline-tools/latest/bin
+      
+      # Accept licenses and install required packages
+      yes | sdkmanager --licenses
+      sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+      
+      echo "Android SDK setup complete!"
+    
+  - name: Build APK
+    command: |
+      export ANDROID_SDK_ROOT=/workspace/android-sdk
+      export PATH=$PATH:$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/platform-tools
+      
+      cd /workspace/CallendarAndroid
+      chmod +x gradlew
+      ./gradlew assembleDebug
+      
+      echo ""
+      echo "✅ Build complete!"
+      echo "APK location: app/build/outputs/apk/debug/app-debug.apk"
+      echo ""
+      echo "To download the APK, right-click on the file in the Explorer and select 'Download'"
+
+ports:
+  - port: 6080
+    onOpen: open-browser
+    description: VNC for Android Emulator
+
+vscode:
+  extensions:
+    - vscjava.vscode-java-pack
+    - redhat.java
